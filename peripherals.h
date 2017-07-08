@@ -33,6 +33,7 @@
 
 #include "pcp.h"
 #include "spi.h"
+#include "esp32system.h"
 #include "max7317.h"
 #include "esp32can.h"
 #include "esp32wifi.h"
@@ -68,6 +69,7 @@ class Peripherals
      ~Peripherals();
 
   public:
+    esp32system* m_esp32;
     spi* m_spibus;
     max7317* m_max7317;
     esp32can* m_esp32can;
