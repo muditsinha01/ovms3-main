@@ -30,21 +30,16 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include <string>
-#include <map>
-#include "microrl.h"
-#include "command.h"
+#include "console.h"
 
 #ifndef __CONSOLE_ASYNC_H__
 #define __CONSOLE_ASYNC_H__
 
-class ConsoleAsync : public OvmsWriter
+class ConsoleAsync : public OvmsConsole
   {
   public:
     ConsoleAsync();
     virtual ~ConsoleAsync();
-
-    microrl_t* GetRL();
 
   public:
     int puts(const char* s);
@@ -52,13 +47,9 @@ class ConsoleAsync : public OvmsWriter
 
     ssize_t write(const void *buf, size_t nbyte);
     void finalise();
-    char ** GetCompletion(OvmsCommandMap& children, const char* token);
 
   protected:
-    microrl_t m_rl;
     TaskHandle_t m_taskid;
-    char *m_completions[COMPLETION_MAX_TOKENS+2];
-    char m_space[COMPLETION_MAX_TOKENS+2][TOKEN_MAX_LENGTH];
   };
 
 #endif //#ifndef __CONSOLE_ASYNC_H__
