@@ -27,14 +27,13 @@
 ; OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 ; THE SOFTWARE.
 */
-
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "driver/uart.h"
-#include "console.h"
-
 #ifndef __CONSOLE_ASYNC_H__
 #define __CONSOLE_ASYNC_H__
+
+#include "console.h"
+#include "driver/uart.h"
+
+#define BUF_SIZE (1024)
 
 class ConsoleAsync : public OvmsConsole
   {
@@ -45,13 +44,14 @@ class ConsoleAsync : public OvmsConsole
   public:
     int puts(const char* s);
     int printf(const char* fmt, ...);
-
     ssize_t write(const void *buf, size_t nbyte);
     void finalise();
-    void Log(char* buffer);
+
+  private:
+    void HandleDeviceEvent(void* pEvent);
 
   protected:
-    TaskHandle_t m_taskid;
+    uint8_t data[BUF_SIZE];
   };
 
 #endif //#ifndef __CONSOLE_ASYNC_H__
