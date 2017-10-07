@@ -31,8 +31,7 @@
 #define __CONSOLE_H__
 
 #include "task_base.h"
-#include "ovms_command.h"
-#include "microrl.h"
+#include "ovms_shell.h"
 
 #define TOKEN_MAX_LENGTH 32
 #define COMPLETION_MAX_TOKENS 20
@@ -41,7 +40,7 @@ class OvmsCommandMap;
 class Parent;
 class LogBuffers;
 
-class OvmsConsole : public OvmsWriter, public TaskBase
+class OvmsConsole : public OvmsShell, public TaskBase
   {
   public:
     OvmsConsole(Parent* parent = NULL);
@@ -72,12 +71,7 @@ class OvmsConsole : public OvmsWriter, public TaskBase
 
   public:
     void Initialize(const char* console);
-    void ProcessChar(const char c);
-    void ProcessChars(const char* buf, int len);
     char ** GetCompletion(OvmsCommandMap& children, const char* token);
-    static void Print(microrl_t* rl, const char * str);
-    static char ** Complete(microrl_t* rl, int argc, const char * const * argv );
-    static int Execute (microrl_t* rl, int argc, const char * const * argv );
     void Log(char* message);
     void Log(LogBuffers* message);
 
@@ -89,7 +83,6 @@ class OvmsConsole : public OvmsWriter, public TaskBase
 
   protected:
     bool m_ready;
-    microrl_t m_rl;
     char *m_completions[COMPLETION_MAX_TOKENS+2];
     char m_space[COMPLETION_MAX_TOKENS+2][TOKEN_MAX_LENGTH];
     QueueHandle_t m_queue;
