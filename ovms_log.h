@@ -28,24 +28,21 @@
 ; THE SOFTWARE.
 */
 
-#ifndef __OVMS_MDNS_H__
-#define __OVMS_MDNS_H__
+#ifndef __OVMS_LOG_H__
+#define __OVMS_LOG_H__
 
-#include "mdns.h"
-#include "ovms_events.h"
+#include "esp_log.h"
 
-class OvmsMDNS
-  {
-  public:
-    OvmsMDNS();
-    virtual ~OvmsMDNS();
+#undef ESP_LOGE
+#undef ESP_LOGW
+#undef ESP_LOGI
+#undef ESP_LOGD
+#undef ESP_LOGV
 
-  public:
-    void WifiUp(std::string event, void* data);
-    void WifiDown(std::string event, void* data);
+#define ESP_LOGE( tag, format, ... ) esp_log_write(ESP_LOG_ERROR,   tag, LOG_FORMAT(E, format), esp_log_timestamp(), tag, ##__VA_ARGS__);
+#define ESP_LOGW( tag, format, ... ) esp_log_write(ESP_LOG_WARN,    tag, LOG_FORMAT(W, format), esp_log_timestamp(), tag, ##__VA_ARGS__);
+#define ESP_LOGI( tag, format, ... ) esp_log_write(ESP_LOG_INFO,    tag, LOG_FORMAT(I, format), esp_log_timestamp(), tag, ##__VA_ARGS__);
+#define ESP_LOGD( tag, format, ... ) esp_log_write(ESP_LOG_DEBUG,   tag, LOG_FORMAT(D, format), esp_log_timestamp(), tag, ##__VA_ARGS__);
+#define ESP_LOGV( tag, format, ... ) esp_log_write(ESP_LOG_VERBOSE, tag, LOG_FORMAT(V, format), esp_log_timestamp(), tag, ##__VA_ARGS__);
 
-  protected:
-    mdns_server_t *m_mdns;
-  };
-
-#endif //#ifndef __OVMS_MDNS_H__
+#endif //#ifndef __OVMS_LOG_H__
