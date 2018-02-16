@@ -32,9 +32,17 @@
 #define __OVMS_H__
 
 #include <stdint.h>
+#include <cstddef>
 
 #define OVMS_VERSION "3.0.0"
 
 extern uint32_t monotonictime;
+
+class ExternalRamAllocated
+  {
+  protected:
+    static void* operator new(std::size_t sz);
+    static void* operator new[](std::size_t sz);
+  };
 
 #endif //#ifndef __OVMS_H__
